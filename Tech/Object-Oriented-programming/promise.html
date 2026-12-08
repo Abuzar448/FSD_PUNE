@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Object-oriented-programming</title>
+  </head>
+  <body>
+    <script>
+      function firstMove() {
+        let promise = new Promise(function (resolve, reject) {
+          let num = 12;
+          if (num % 2 == 0) {
+            resolve("Even");
+          } else {
+            reject("Odd");
+          }
+        });
+        console.log(promise);
+
+        // fullfilled => then, rejected => catch, pending.
+        promise
+          .then((param) => console.log(param))
+          .catch((param) => console.log(param))
+          .finally((param) => console.log("Problem Resolved!"));
+      }
+
+      function secondMove() {
+        let promise = new Promise(function (resolve, reject) {
+          let num = 1;
+          if (num % 2 == 0) {
+            resolve("Even");
+          } else {
+            reject("Odd");
+          }
+        });
+        console.log(promise);
+
+        promise
+          .then((param) =>{ return param.toUpperCase();})
+          .then((param)=>{ return param[0]} )
+          .then((param)=>{ console.log(param)})
+          .catch((param) => console.log(param))
+          .finally((param) => console.log("Problem Resolved!"));
+      }
+
+      function thirdMove() {
+        
+      }
+
+      secondMove();
+    </script>
+  </body>
+</html>
